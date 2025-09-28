@@ -1,0 +1,136 @@
+@token = 01d218e2-383c-40ba-b416-aec5e7244c92
+
+### Register user
+POST http://localhost:3000/api/users
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "testuser",
+  "password": "password123",
+  "name": "Test User"
+}
+
+### Login User
+POST http://localhost:3000/api/users/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "testuser",
+  "password": "newpassword123"
+}
+
+### Get User
+GET http://localhost:3000/api/users/current
+Accept: application/json
+X-API-TOKEN: {{ token }}
+
+### Logout User
+DELETE http://localhost:3000/api/users/current
+Accept: application/json
+X-API-TOKEN: {{ token }}
+
+### Update User
+PATCH http://localhost:3000/api/users/current
+Content-Type: application/json
+Accept: application/json
+X-API-TOKEN: {{ token }}
+
+{
+  "name": "Updated User"
+}
+
+### Update User Password
+PATCH http://localhost:3000/api/users/current
+Content-Type: application/json
+Accept: application/json
+X-API-TOKEN: {{ token }}
+
+{
+  "password": "newpassword123"
+}
+
+### Create Contact
+POST http://localhost:3000/api/contacts
+Content-Type: application/json
+Accept: application/json
+X-API-TOKEN: {{ token }}
+
+{
+  "first_name": "Test3",
+  "last_name": "Contact",
+  "email": "test@example.com",
+  "phone": "12345678"
+}
+
+### Update Contact
+PUT http://localhost:3000/api/contacts/248
+Content-Type: application/json
+Accept: application/json
+X-API-TOKEN: {{ token }}
+
+{
+  "first_name": "Updated",
+  "last_name": "Contact",
+  "email": "test@example.com",
+  "phone": "12345678"
+}
+
+### Get Contact
+GET http://localhost:3000/api/contacts/248
+Accept: application/json
+X-API-TOKEN: {{ token }}
+
+### Delete Contact
+DELETE http://localhost:3000/api/contacts/248
+Accept: application/json
+X-API-TOKEN: {{ token }}
+
+### Search Contact
+GET http://localhost:3000/api/contacts?size=1&page=1&name=2
+Accept: application/json
+X-API-TOKEN: {{ token }}
+
+### Add Address
+POST http://localhost:3000/api/contacts/250/addresses
+Content-Type: application/json
+Accept: application/json
+X-API-TOKEN: {{ token }}
+
+{
+  "street": "Apple St",
+  "city": "NY",
+  "province": "UT",
+  "country": "USA",
+  "postal_code": "12345"
+}
+
+### Get Address
+GET http://localhost:3000/api/contacts/250/addresses/53
+Accept: application/json
+X-API-TOKEN: {{ token }}
+
+### Update Address
+PUT http://localhost:3000/api/contacts/250/addresses/53
+Content-Type: application/json
+Accept: application/json
+X-API-TOKEN: {{ token }}
+
+{
+  "street": "Mango St",
+  "city": "NY",
+  "province": "UT",
+  "country": "USA",
+  "postal_code": "12345"
+}
+
+### List Address
+GET http://localhost:3000/api/contacts/250/addresses
+Accept: application/json
+X-API-TOKEN: {{ token }}
+
+### Delete Address
+DELETE http://localhost:3000/api/contacts/250/addresses/54
+Accept: application/json
+X-API-TOKEN: {{ token }}

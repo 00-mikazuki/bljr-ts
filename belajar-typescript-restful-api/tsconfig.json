@@ -1,7 +1,6 @@
 {
   // Visit https://aka.ms/tsconfig to read more about this file
   "include": ["./src/**/*"],
-  // "transformIgnorePatterns": ["/node_modules/(?!(uuid)/)"],
   "compilerOptions": {
     // File Layout
     // "rootDir": "./src",
@@ -11,11 +10,6 @@
     // See also https://aka.ms/tsconfig/module
     "module": "commonjs",
     "target": "esnext",
-    // "types": [
-    //   "node",
-    //   "express",
-    //   "jest"
-    // ],
     // For nodejs:
     // "lib": ["esnext"],
     // "types": ["node"],
@@ -46,5 +40,6 @@
     // "noUncheckedSideEffectImports": true,
     // "moduleDetection": "force",
     // "skipLibCheck": true,
+    "esModuleInterop": true
   }
 }

@@ -20,7 +20,7 @@ export class ContactController {
 
   static async get(req: UserRequest, res: Response, next: NextFunction) {
     try {
-      let paramsContactId = req.params.contactId;
+      const paramsContactId = req.params.contactId;
 
       if (!/^\d+$/.test(paramsContactId)) {
         throw new Error('Contact ID must be a number');
