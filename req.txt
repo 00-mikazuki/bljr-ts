@@ -1,0 +1,5 @@
+jest @types/jest
+babel-jest @babel/preset-env -> babel.config.json
+typescript -> npx tsc --init
+@babel/preset-typescript
+@jest/globals
